@@ -395,24 +395,108 @@
         }
 
         @media print {
+            * {
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
             .hero-section {
                 background: var(--deloitte-green) !important;
-                -webkit-print-color-adjust: exact;
-                color-adjust: exact;
+                background-color: #86BC24 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .hero-section::before {
+                opacity: 0.3 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .day-section {
+                background: linear-gradient(135deg, #FFFFFF 0%, #F5F5F5 100%) !important;
+                border: 2px solid #A5D63A !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .timeline::before {
+                background: linear-gradient(to bottom, #86BC24, #6B9B1A) !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .timeline-item {
+                background: #FFFFFF !important;
+                border-left: 4px solid #86BC24 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .timeline-item::before {
+                background: #86BC24 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .time-badge {
+                background: linear-gradient(135deg, #86BC24, #6B9B1A) !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .location-info {
+                background: #F5F5F5 !important;
+                border-left: 4px solid #86BC24 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .status-badge {
+                background: linear-gradient(135deg, #86BC24, #6B9B1A) !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .todo-section {
+                background: #E8F5E8 !important;
+                border-left: 4px solid #86BC24 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .notes-section {
+                background: #FFF8E1 !important;
+                border-left: 4px solid #86BC24 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            
+            .footer-section {
+                background: #000000 !important;
+                -webkit-print-color-adjust: exact !important;
+                color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             
             .btn-download, .btn-footer-download {
                 display: none;
-            }
-            
-            .timeline-item {
-                break-inside: avoid;
-                page-break-inside: avoid;
-            }
-            
-            .day-section {
-                break-inside: avoid;
-                page-break-inside: avoid;
             }
         }
     </style>
@@ -504,7 +588,7 @@
                         <div class="notes-section">
                             <div class="notes-title">Logistics Details</div>
                             <div class="notes-text">
-                                9-minute walk from restaurant. 25 minutes from Mouth of Truth.
+                                9-minute walk from restaurant. 25' in transfer from Mouth of Truth.
                             </div>
                         </div>
                     </div>
@@ -574,7 +658,7 @@
                                 To Do Activities
                             </div>
                             <div class="todo-text">
-                                1. Posticipare/Cambiare orario se necessario<br>
+                                1. Postpone/Change time if necessary<br>
                                 2. Book possible transfer to the Terrace
                             </div>
                         </div>
@@ -605,7 +689,7 @@
                                 To Do Activities
                             </div>
                             <div class="todo-text">
-                                1. Posticipare/Cambiare orario se necessario<br>
+                                1. Postpone/Change time if necessary<br>
                                 2. Book possible transfer back to hotel
                             </div>
                         </div>
@@ -633,7 +717,7 @@
                             <i class="fas fa-route me-2"></i>
                             Walking Food Tour
                         </h3>
-                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Roman Specialties" class="activity-image">
+                        <img src="https://storagegenaiplatformprod.blob.core.windows.net/public/Picture2.jpg_d37000b9-34cd-4550-a505-1fe71dec3028.jpg?st=2025-10-13T15%3A40%3A59Z&se=2025-10-28T15%3A40%3A59Z&sp=r&sv=2025-07-05&sr=b&sig=7EwrRtBC2va%2BSMpvmcXN8f3nryGEDZTdfgFp6LxYzhU%3D" alt="Roman Bridge at Night" class="activity-image">
                         <div class="location-info">
                             <div class="location-name">Meeting Point: Piazza Trilussa</div>
                             <div class="location-address">
@@ -645,6 +729,16 @@
                         <p class="activity-description">
                             Gastronomic walking tour through Rome's historic neighborhoods, featuring tastings at local markets, traditional shops, and authentic Roman cuisine venues. A 2 hour and 30 minute experience with expert local guides, exploring the authentic flavors and culinary traditions of the Eternal City.
                         </p>
+                        <div class="todo-section">
+                            <div class="todo-title">
+                                <i class="fas fa-tasks"></i>
+                                To Do Activities
+                            </div>
+                            <div class="todo-text">
+                                1. Book transfer to tour meeting point (approximately 25 minutes)<br>
+                                2. Communicate any food intolerances or dietary restrictions
+                            </div>
+                        </div>
                         <div class="notes-section">
                             <div class="notes-title">Tasting Specialties</div>
                             <div class="notes-text">

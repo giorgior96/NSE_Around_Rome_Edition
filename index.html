@@ -1,0 +1,711 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deloitte NSE Around Rome Edition | October 17-18, 2025</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --deloitte-green: #86BC24;
+            --deloitte-black: #000000;
+            --deloitte-dark-green: #6B9B1A;
+            --deloitte-light-green: #A5D63A;
+            --deloitte-grey: #F5F5F5;
+            --deloitte-dark-grey: #666666;
+            --white: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--deloitte-black);
+            background: linear-gradient(135deg, var(--deloitte-grey) 0%, var(--white) 100%);
+            min-height: 100vh;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--deloitte-green) 0%, var(--deloitte-dark-green) 100%);
+            color: white;
+            padding: 4rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') center/cover;
+            opacity: 0.3;
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            font-weight: 300;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+        }
+
+        .hero-dates {
+            background: rgba(255,255,255,0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            padding: 1rem 2rem;
+            display: inline-block;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: 2px solid rgba(255,255,255,0.3);
+            margin-bottom: 2rem;
+        }
+
+        .download-section {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .btn-download {
+            background: rgba(255,255,255,0.9);
+            color: var(--deloitte-green);
+            border: 2px solid rgba(255,255,255,0.3);
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-download:hover {
+            background: var(--white);
+            color: var(--deloitte-green);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .timeline-container {
+            padding: 4rem 0;
+            background: var(--white);
+        }
+
+        .day-section {
+            margin-bottom: 4rem;
+            background: linear-gradient(135deg, var(--white) 0%, var(--deloitte-grey) 100%);
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(134, 188, 36, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid var(--deloitte-light-green);
+        }
+
+        .day-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 60px rgba(134, 188, 36, 0.2);
+        }
+
+        .day-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .day-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--deloitte-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .day-date {
+            font-size: 1.2rem;
+            color: var(--deloitte-dark-grey);
+            font-weight: 500;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 15px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--deloitte-green), var(--deloitte-dark-green));
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            background: var(--white);
+            border-radius: 15px;
+            padding: 2.5rem;
+            margin-left: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--deloitte-green);
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 15px 40px rgba(134, 188, 36, 0.2);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -3rem;
+            top: 2rem;
+            width: 20px;
+            height: 20px;
+            background: var(--deloitte-green);
+            border-radius: 50%;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 3px var(--deloitte-green);
+        }
+
+        .time-badge {
+            background: linear-gradient(135deg, var(--deloitte-green), var(--deloitte-dark-green));
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        .activity-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--deloitte-green);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .activity-image {
+            width: 100%;
+            max-width: 250px;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin: 1rem 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            float: right;
+            margin-left: 2rem;
+        }
+
+        .location-info {
+            background: var(--deloitte-grey);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-left: 4px solid var(--deloitte-green);
+        }
+
+        .location-name {
+            font-weight: 600;
+            color: var(--deloitte-black);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .location-address {
+            color: var(--deloitte-dark-grey);
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .status-badge {
+            background: linear-gradient(135deg, var(--deloitte-green), var(--deloitte-dark-green));
+            color: white;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .activity-description {
+            color: var(--deloitte-dark-grey);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin: 1rem 0;
+            text-align: justify;
+        }
+
+        .todo-section {
+            background: #E8F5E8;
+            border-left: 4px solid var(--deloitte-green);
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0 10px 10px 0;
+            clear: both;
+        }
+
+        .todo-title {
+            font-weight: 600;
+            color: var(--deloitte-green);
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .todo-title i {
+            margin-right: 0.5rem;
+        }
+
+        .todo-text {
+            color: var(--deloitte-black);
+            font-size: 0.9rem;
+        }
+
+        .notes-section {
+            background: #FFF8E1;
+            border-left: 4px solid var(--deloitte-green);
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            border-radius: 0 10px 10px 0;
+            clear: both;
+        }
+
+        .notes-title {
+            font-weight: 600;
+            color: var(--deloitte-black);
+            margin-bottom: 0.5rem;
+        }
+
+        .notes-text {
+            color: var(--deloitte-dark-grey);
+            font-size: 0.9rem;
+        }
+
+        .deloitte-logo {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            color: var(--deloitte-green);
+            font-size: 1.2rem;
+            z-index: 3;
+        }
+
+        .footer-section {
+            background: var(--deloitte-black);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+
+        .footer-download {
+            margin-top: 1rem;
+        }
+
+        .btn-footer-download {
+            background: var(--deloitte-green);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-footer-download:hover {
+            background: var(--deloitte-light-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(134, 188, 36, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+            
+            .day-section {
+                padding: 2rem;
+            }
+            
+            .timeline {
+                padding-left: 1rem;
+            }
+            
+            .timeline-item {
+                margin-left: 1rem;
+                padding: 2rem;
+            }
+
+            .activity-image {
+                float: none;
+                margin: 1rem auto;
+                display: block;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media print {
+            .hero-section {
+                background: var(--deloitte-green) !important;
+                -webkit-print-color-adjust: exact;
+                color-adjust: exact;
+            }
+            
+            .btn-download, .btn-footer-download {
+                display: none;
+            }
+            
+            .timeline-item {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+            
+            .day-section {
+                break-inside: avoid;
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="deloitte-logo">
+            Deloitte
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">NSE Around Rome Edition</h1>
+                <p class="hero-subtitle">An exclusive experience in the Eternal City</p>
+                <div class="hero-dates">
+                    <i class="fas fa-calendar-alt me-2"></i>
+                    October 17-18, 2025
+                </div>
+                <div class="download-section">
+                    <a href="#" class="btn-download" onclick="printItinerary()">
+                        <i class="fas fa-print me-2"></i>
+                        Stampa Itinerario
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Container -->
+    <section class="timeline-container">
+        <div class="container">
+            <!-- Friday, October 17 -->
+            <div class="day-section fade-in">
+                <div class="day-header">
+                    <h2 class="day-title">Friday</h2>
+                    <p class="day-date">October 17, 2025</p>
+                </div>
+                
+                <div class="timeline">
+                    <!-- Lunch -->
+                    <div class="timeline-item">
+                        <div class="time-badge">1:00 PM</div>
+                        <h3 class="activity-title">
+                            <i class="fas fa-utensils me-2"></i>
+                            Lunch
+                        </h3>
+                        <img src="https://storagegenaiplatformprod.blob.core.windows.net/public/Marziali.webp_8db41d21-ab61-4b95-8813-723c236ba309.webp?st=2025-10-13T15%3A11%3A00Z&se=2025-10-28T15%3A11%3A00Z&sp=r&sv=2025-07-05&sr=b&sig=BAH2FhrJ6FgJQe3ct/ngWu5xV/9U548rh%2BBwVj69p5M%3D" alt="Marziali 1922" class="activity-image">
+                        <div class="location-info">
+                            <div class="location-name">Marziali 1922</div>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                Piazza Caprera, 8, 00198 Rome RM
+                            </div>
+                            <span class="status-badge">Confirmed Reservation for 11</span>
+                        </div>
+                        <p class="activity-description">
+                            Historic café and restaurant in the heart of the Trieste district. Elegant atmosphere with high-quality traditional Italian cuisine, open since 1922 with a tradition of culinary excellence.
+                        </p>
+                    </div>
+
+                    <!-- Walking Tour -->
+                    <div class="timeline-item">
+                        <div class="time-badge">2:30 PM</div>
+                        <h3 class="activity-title">
+                            <i class="fas fa-walking me-2"></i>
+                            Quick Walking Tour (Free, No Guide)
+                        </h3>
+                        <img src="https://storagegenaiplatformprod.blob.core.windows.net/public/Coppede.webp_72290ec9-2887-4bbd-ba13-9ac5fa41c66d.webp?st=2025-10-13T15%3A11%3A00Z&se=2025-10-28T15%3A11%3A00Z&sp=r&sv=2025-07-05&sr=b&sig=v76afS0bA5g300M7JWG%2BU3C3I2BKbt8lKhAZR444FBg%3D" alt="Coppedè District" class="activity-image">
+                        <div class="location-info">
+                            <div class="location-name">Coppedè District</div>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                Piazza Mincio, 00100 Rome RM
+                            </div>
+                        </div>
+                        <p class="activity-description">
+                            Exploration of the magical Art Nouveau district designed by architect Gino Coppedè. A complex of 26 buildings and 17 villas with fairy-tale architecture, built between 1913 and 1927.
+                        </p>
+                        <div class="todo-section">
+                            <div class="todo-title">
+                                <i class="fas fa-tasks"></i>
+                                To Do Activities
+                            </div>
+                            <div class="todo-text">
+                                1. Create mini-guide<br>
+                                2. Book transfer from Piazza Mincio at 3:30 PM to Mouth of Truth
+                            </div>
+                        </div>
+                        <div class="notes-section">
+                            <div class="notes-title">Logistics Details</div>
+                            <div class="notes-text">
+                                9-minute walk from restaurant. 25 minutes from Mouth of Truth.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Guided Tour -->
+                    <div class="timeline-item">
+                        <div class="time-badge">4:00 PM</div>
+                        <h3 class="activity-title">
+                            <i class="fas fa-landmark me-2"></i>
+                            Tour "The Origins of Rome" with Guide
+                        </h3>
+                        <img src="https://images.unsplash.com/photo-1552832230-c0197dd311b5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Mouth of Truth" class="activity-image">
+                        <div class="location-info">
+                            <div class="location-name">Meeting Point: Mouth of Truth</div>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                Piazza della Bocca della Verità, 00186 Rome RM
+                            </div>
+                            <span class="status-badge">Confirmed Reservation</span>
+                        </div>
+                        <p class="activity-description">
+                            Professional guided tour discovering the origins of ancient Rome. The Mouth of Truth is an ancient marble mask linked to medieval legends, made famous by the 1953 film "Roman Holiday" starring Audrey Hepburn.
+                        </p>
+                        <div class="todo-section">
+                            <div class="todo-title">
+                                <i class="fas fa-tasks"></i>
+                                To Do Activities
+                            </div>
+                            <div class="todo-text">
+                                1. Make guide payment:<br>
+                                IBAN: IT66N3608105138225528925544<br>
+                                Payee: Benedetta Bottone<br>
+                                2. Book transfer at 7:00 PM to Colonna Traiana for hotel/restaurant
+                            </div>
+                        </div>
+                        <div class="notes-section">
+                            <div class="notes-title">Tour Details</div>
+                            <div class="notes-text">
+                                Duration: 3 hours (4:00 PM - 7:00 PM)<br>
+                                Cost: €180 + €2 per person - advance payment or bank transfer required
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dinner -->
+                    <div class="timeline-item">
+                        <div class="time-badge">8:00 PM</div>
+                        <h3 class="activity-title">
+                            <i class="fas fa-wine-glass-alt me-2"></i>
+                            Dinner
+                        </h3>
+                        <img src="https://storagegenaiplatformprod.blob.core.windows.net/public/Al%252520ceppo.jpg_b1b711ed-a950-4a86-8c1c-fb3a68fdc376.jpg?st=2025-10-13T15%3A11%3A00Z&se=2025-10-28T15%3A11%3A00Z&sp=r&sv=2025-07-05&sr=b&sig=jR6Bg8rFELMku2argAtvaGG3m5gNKMxIUWpsQygMzoQ%3D" alt="Al Ceppo Restaurant" class="activity-image">
+                        <div class="location-info">
+                            <div class="location-name">Al Ceppo</div>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                Via Panama, 2, 00198 Rome RM
+                            </div>
+                            <span class="status-badge">Confirmed Reservation</span>
+                        </div>
+                        <p class="activity-description">
+                            Historic restaurant opened in 1968, renowned for its high-quality traditional Italian cuisine and refined atmosphere. An institution of Roman dining with over 50 years of culinary tradition.
+                        </p>
+                        <div class="todo-section">
+                            <div class="todo-title">
+                                <i class="fas fa-tasks"></i>
+                                To Do Activities
+                            </div>
+                            <div class="todo-text">
+                                1. Posticipare/Cambiare orario se necessario<br>
+                                2. Book possible transfer to the Terrace
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Post-dinner -->
+                    <div class="timeline-item">
+                        <div class="time-badge">10:30 PM</div>
+                        <h3 class="activity-title">
+                            <i class="fas fa-cocktail me-2"></i>
+                            Post-Dinner
+                        </h3>
+                        <img src="https://storagegenaiplatformprod.blob.core.windows.net/public/Adele.webp_cd032be3-061d-4438-a9c8-85771acb6cc3.webp?st=2025-10-13T15%3A11%3A00Z&se=2025-10-28T15%3A11%3A00Z&sp=r&sv=2025-07-05&sr=b&sig=Y3%2BDIUL9a/kjqAGbK9nMQitvYs5tSX/u0w75F8hrJH4%3D" alt="Terrazza Adèle" class="activity-image">
+                        <div class="location-info">
+                            <div class="location-name">Terrazza Adèle Mixology Lounge</div>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                Via di Porta Pinciana, 14, 00187 Rome RM
+                            </div>
+                            <span class="status-badge">Confirmed Reservation</span>
+                        </div>
+                        <p class="activity-description">
+                            Exclusive panoramic terrace at the Hotel Splendide Royal with breathtaking views over Rome. High-quality mixology in a luxury environment with premium cocktails and sophisticated atmosphere.
+                        </p>
+                        <div class="todo-section">
+                            <div class="todo-title">
+                                <i class="fas fa-tasks"></i>
+                                To Do Activities
+                            </div>
+                            <div class="todo-text">
+                                1. Posticipare/Cambiare orario se necessario<br>
+                                2. Book possible transfer back to hotel
+                            </div>
+                        </div>
+                        <div class="notes-section">
+                            <div class="notes-title">Logistics</div>
+                            <div class="notes-text">
+                                30-minute walk or 9-minute transfer from "Al Ceppo"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Saturday, October 18 -->
+            <div class="day-section fade-in">
+                <div class="day-header">
+                    <h2 class="day-title">Saturday</h2>
+                    <p class="day-date">October 18, 2025</p>
+                </div>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time-badge">10:00 AM - 12:30 PM</div>
+                        <h3 class="activity-title">
+                            <i class="fas fa-route me-2"></i>
+                            Walking Food Tour
+                        </h3>
+                        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80" alt="Roman Specialties" class="activity-image">
+                        <div class="location-info">
+                            <div class="location-name">Meeting Point: Piazza Trilussa</div>
+                            <div class="location-address">
+                                <i class="fas fa-map-marker-alt me-1"></i>
+                                Piazza Trilussa, 00153 Rome RM (25 min dall'hotel)
+                            </div>
+                            <span class="status-badge">Confirmed Reservation</span>
+                        </div>
+                        <p class="activity-description">
+                            Gastronomic walking tour through Rome's historic neighborhoods, featuring tastings at local markets, traditional shops, and authentic Roman cuisine venues. A 2 hour and 30 minute experience with expert local guides, exploring the authentic flavors and culinary traditions of the Eternal City.
+                        </p>
+                        <div class="notes-section">
+                            <div class="notes-title">Tasting Specialties</div>
+                            <div class="notes-text">
+                                Details to be confirmed - authentic Roman specialties and local delicacies
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <section class="footer-section">
+        <div class="container">
+            <h3 class="mb-3">Ready to explore Rome?</h3>
+            <p>Stampa il tuo itinerario completo e preparati per un'esperienza indimenticabile</p>
+            <div class="footer-download">
+                <a href="#" class="btn-footer-download" onclick="printItinerary()">
+                    <i class="fas fa-print me-2"></i>
+                    Stampa Itinerario Completo
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add hover effects to timeline items
+        document.querySelectorAll('.timeline-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateX(15px)';
+            });
+            
+            item.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateX(10px)';
+            });
+        });
+
+        // Print function
+        function printItinerary() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
